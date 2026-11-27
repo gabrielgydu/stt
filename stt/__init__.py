@@ -29,8 +29,10 @@ __all__ = [
 
 # Give up on a job (StillRunning) after this many seconds without a successful
 # status check. Time, not a count: a Wi-Fi roam or a DNS hiccup fails every
-# check at once, and the job keeps running server-side meanwhile.
-POLL_ERROR_WINDOW = 60
+# check at once, and the job keeps running server-side meanwhile. A check that
+# hangs takes rest.API_TIMEOUT (30 s) to fail, so the window must hold many of
+# them: at 60 s, one slow minute ended a 28-minute job that was still running.
+POLL_ERROR_WINDOW = 300
 
 # Short clips are done in seconds, so the first checks come quickly; after
 # that the provider's own poll_seconds applies.

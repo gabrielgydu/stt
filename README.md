@@ -131,7 +131,7 @@ Every stderr line, progress included, has every configured API key replaced by `
 | 3 | config problem: no key, unknown provider | after fixing the config |
 | 4 | the provider refused: bad key, no credit, rejected or too long audio, failed job | no |
 | 5 | transient: network, 5xx, 429, after two submit retries | yes |
-| 6 | gave up waiting: `--timeout`, or 60 s of failing status checks | yes |
+| 6 | gave up waiting: `--timeout`, or 5 min of failing status checks | yes |
 | 130 / 143 | SIGINT / SIGTERM: the job is deleted on the way out; the last line is `stt: cancelled by SIGTERM` (naming anything left behind) | |
 
 A signal that arrives after the transcript was written lets the cleanup finish, then exits 130 / 143 with `stt: SIGTERM arrived after the transcript was written`.
@@ -150,7 +150,7 @@ The longest form wins, and `to` goes in as written, even several words.
 
 The first status checks come every second for 20 s, then every 3 s (Soniox) or 5 s (AssemblyAI).
 
-A network blip is waited out: stt gives up only after 60 s without a successful status check.
+A network blip is waited out: stt gives up only after 5 min without a successful status check.
 
 An upload or job creation that fails on the network, with a 5xx or with a 429 is retried twice, after 2 s and 5 s.
 
